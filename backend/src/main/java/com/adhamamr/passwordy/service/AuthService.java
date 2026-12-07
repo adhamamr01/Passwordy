@@ -1,5 +1,6 @@
 package com.adhamamr.passwordy.service;
 
+import com.adhamamr.passwordy.dto.AccountExportResponse;
 import com.adhamamr.passwordy.dto.AuthResponse;
 import com.adhamamr.passwordy.dto.ForgotPasswordRequest;
 import com.adhamamr.passwordy.dto.LoginRequest;
@@ -50,4 +51,16 @@ public interface AuthService {
 
     /** Login step 2: verifies a TOTP or recovery code and issues tokens. */
     AuthResponse verifyTwoFactor(TwoFactorVerifyRequest request);
+
+    /**
+     * Permanently deletes the account and all data owned by it (passwords, refresh tokens,
+     * recovery codes, outstanding verification tokens) after re-confirming the master password.
+     */
+    MessageResponse deleteAccount(String username, String masterPassword);
+
+    /**
+     * Exports everything the service holds about the user — profile plus all vault entries with
+     * their decrypted secrets (GDPR data portability).
+     */
+    AccountExportResponse exportAccount(String username);
 }
