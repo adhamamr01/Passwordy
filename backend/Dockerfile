@@ -8,6 +8,11 @@
 FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk AS build
 WORKDIR /app
 
+# The Maven wrapper needs `unzip`: without it, mvnw silently switches to the .tar.gz distribution,
+# which then fails the SHA-256 check pinned for the .zip in maven-wrapper.properties.
+RUN apt-get update && apt-get install -y --no-install-recommends unzip \
+    && rm -rf /var/lib/apt/lists/*
+
 # Copy the Maven wrapper + pom first so dependency resolution is cached as its own layer
 # and only re-runs when the pom changes (not on every source edit).
 COPY .mvn/ .mvn/
