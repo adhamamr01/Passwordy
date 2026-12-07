@@ -2,7 +2,10 @@
 
 # ---- Build stage: compile and package the Spring Boot fat jar ----
 # Java 25 (LTS) to match pom.xml's java.version.
-FROM eclipse-temurin:25-jdk AS build
+# Pinned to the *build* machine's platform: the jar is architecture-independent bytecode, so in a
+# multi-arch build (amd64 + arm64) it's compiled once natively instead of under slow QEMU emulation.
+# Only the runtime stage below is built per target architecture.
+FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk AS build
 WORKDIR /app
 
 # Copy the Maven wrapper + pom first so dependency resolution is cached as its own layer

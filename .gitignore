@@ -50,3 +50,6 @@ frontend/gradle/.gradle/
 # Claude Code — commit shared commands/skills, ignore transient/local state
 .claude/worktrees/
 .claude/settings.local.json
+# SSH private/public keys — never commit (e.g. VM access keys downloaded from a cloud console).
+*.key
+*.key.pub

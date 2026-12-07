@@ -122,7 +122,9 @@ fully open-source/reproducible, which would mean reconsidering the Sentry depend
 
 ## 1. Container image (done — task #6)
 On every push to `main`, CI publishes the image to GitHub Container Registry:
-`ghcr.io/adhamamr01/passwordy/backend:latest` (and `:<sha>`). To build locally instead:
+`ghcr.io/adhamamr01/passwordy/backend:latest` (and `:<sha>`). The image is **multi-arch**
+(`linux/amd64` + `linux/arm64`), so it runs unchanged on x86 hosts and on Arm hosts like the
+Oracle Ampere A1 VM. To build locally instead:
 
 ```bash
 cd backend

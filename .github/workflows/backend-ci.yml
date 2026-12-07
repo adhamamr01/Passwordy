@@ -57,6 +57,11 @@ jobs:
         # GHCR requires a lowercase path; the repo name contains an uppercase letter.
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/backend" >> "$GITHUB_ENV"
 
+      - name: Set up QEMU
+        # Emulation for the arm64 half of the multi-arch build. Only the runtime stage runs
+        # under it — the Dockerfile compiles the jar natively ($BUILDPLATFORM).
+        uses: docker/setup-qemu-action@v3
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -71,6 +76,9 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: backend
+          # Multi-arch: amd64 for typical x86 hosts, arm64 for Arm hosts such as the Oracle
+          # Always Free Ampere A1 VM (DEPLOYMENT.md §0). Docker pulls the matching variant.
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: |
             ${{ env.IMAGE }}:latest
